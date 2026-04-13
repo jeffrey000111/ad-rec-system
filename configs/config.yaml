@@ -1,0 +1,24 @@
+model: deepfm          # deepfm | dcnv2 | esmm
+
+data:
+  train_path: data/processed/train.parquet
+  val_path: data/processed/val.parquet
+  artifacts_dir: data/processed
+  nrows: null           # null = use all rows; set int for quick testing (e.g. 1000000)
+
+training:
+  epochs: 5
+  batch_size: 4096
+  lr: 0.001
+  weight_decay: 1e-5
+  dropout: 0.2
+  num_workers: 4
+
+model_params:
+  embed_dim: 16
+  hidden_dims: [400, 400, 400]
+  num_cross_layers: 3   # DCN-v2 only
+
+serving:
+  host: 0.0.0.0
+  port: 8000
